@@ -106,19 +106,19 @@ public class CdmValidationService {
             } else {
                 result.put("validationMessage", failureCount + " validation rule(s) failed. See errors for details.");
                 
-                // Add validation errors - only the failed ones
+                // Add validation errors - only the failed ones with DETAILED LOGGING
                 List<Map<String, String>> errors = validationResults.stream()
                         .filter(vr -> !vr.isSuccess())
                         .map(failure -> {
                             Map<String, String> errorMap = new HashMap<>();
-                            // Format for frontend display
+                            // Extract ALL available information
                             String path = failure.getName() != null ? failure.getName() : "Unknown field";
                             String message = failure.getDefinition() != null ? failure.getDefinition() : "Validation failed";
                             String validationType = failure.getValidationType() != null ? failure.getValidationType().toString() : "";
                             
-                            errorMap.put("path", path + (validationType.isEmpty() ? "" : " (" + validationType + ")"));
-                            errorMap.put("message", message);
-                            return errorMap;
+                    errorMap.put("path", path + (validationType.isEmpty() ? "" : " (" + validationType + ")"));
+                    errorMap.put("message", message);
+                    return errorMap;
                         })
                         .collect(Collectors.toList());
                 result.put("validationErrors", errors);

@@ -265,6 +265,109 @@ button:hover {
   color: #ce9178;
 }
 
+/* CSV Ingestion Styles */
+.csv-ingestion-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.csv-subtitle {
+  color: #666;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.csv-hint {
+  color: #555;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  background: #fff3cd;
+  border-radius: 6px;
+  border-left: 3px solid #ffc107;
+}
+
+.csv-btn {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+}
+
+.csv-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ee5a6f 0%, #c44569 100%);
+}
+
+.csv-container {
+  margin-top: 2rem;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.csv-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+  align-items: start;
+  overflow-x: hidden;
+}
+
+.csv-side {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1.5rem;
+  min-height: 300px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.input-side {
+  border-left: 4px solid #ff6b6b;
+}
+
+.output-side {
+  border-left: 4px solid #27ae60;
+}
+
+.format-badge.csv {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.validation-badge {
+  background: #d4edda;
+  color: #155724;
+  font-weight: 600;
+}
+
+.csv-display {
+  color: #569cd6;
+  font-size: 0.7rem;
+  max-height: 300px;
+}
+
+.csv-validation-results {
+  margin-top: 2rem;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.csv-message-box {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.csv-message-box .success-message {
+  color: white;
+  font-size: 1rem;
+  margin: 0;
+}
+
 /* Validation Styles */
 .validation-card {
   background: white;
@@ -495,11 +598,13 @@ button:hover {
     max-width: 95%;
   }
   
-  .comparison-card {
+  .comparison-card,
+  .csv-ingestion-card {
     max-width: 100%;
   }
   
-  .comparison-container {
+  .comparison-container,
+  .csv-comparison {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
@@ -513,3 +618,315 @@ button:hover {
   }
 }
 
+/* Compliance Analysis Styles - Simple & Clean (Google-like) */
+.compliance-analysis {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.compliance-analysis h5 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  color: #202124;
+}
+
+.compliance-analysis h6 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  color: #3c4043;
+}
+
+.analysis-summary-simple {
+  padding: 1.25rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #1a73e8;
+}
+
+.validation-summary-text {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: #3c4043;
+  font-weight: 400;
+}
+
+.validated-areas-details {
+  background: #e8f5e9;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #c8e6c9;
+}
+
+.validated-areas-details summary {
+  font-weight: 500;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  color: #1b5e20;
+}
+
+.validated-areas-details summary:hover {
+  color: #2e7d32;
+}
+
+.validated-areas-details[open] summary {
+  margin-bottom: 1.5rem;
+}
+
+.validated-areas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.validated-area-item {
+  background: #ffffff;
+  padding: 1.25rem;
+  border-radius: 6px;
+  border-left: 4px solid #4caf50;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.area-name {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #1b5e20;
+  margin-bottom: 0.5rem;
+}
+
+.area-field-name {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  color: #5f6368;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: #f1f3f4;
+  border-radius: 4px;
+}
+
+.area-references {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.reference-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.reference-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.8;
+  min-width: 80px;
+}
+
+.reference-tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  flex-grow: 1;
+}
+
+.cdm-ref {
+  background: rgba(34, 211, 238, 0.3);
+  border: 1px solid rgba(34, 211, 238, 0.5);
+}
+
+.reg-ref {
+  background: rgba(251, 191, 36, 0.3);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+}
+
+.reference-link {
+  color: #1a73e8;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  background: #e8f0fe;
+  border: 1px solid #d2e3fc;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.reference-link:hover {
+  background: #d2e3fc;
+  border-color: #aecbfa;
+  text-decoration: underline;
+}
+
+.savings-estimate {
+  background: rgba(16, 185, 129, 0.2);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 2px solid rgba(16, 185, 129, 0.4);
+}
+
+.savings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.savings-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.savings-label {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.savings-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.failure-context-box,
+.next-steps-box {
+  background: rgba(255,255,255,0.1);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.failure-context-box p,
+.next-steps-box ol {
+  margin-top: 0.75rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.next-steps-box ol {
+  padding-left: 1.5rem;
+}
+
+.next-steps-box li {
+  margin-bottom: 0.5rem;
+}
+
+/* Failure Guidance Styles - Clean Warning Style */
+.failure-guidance-details {
+  background: #fff3e0;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #ffcc80;
+}
+
+.failure-guidance-details summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0;
+  color: #e65100;
+}
+
+.failure-guidance-details summary:hover {
+  color: #f57c00;
+}
+
+.failure-guidance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.guidance-item {
+  background: #ffffff;
+  padding: 1.25rem;
+  border-radius: 6px;
+  border-left: 4px solid #ff9800;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.guidance-rule-name {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #e65100;
+  margin-bottom: 0.5rem;
+  font-family: 'Courier New', monospace;
+}
+
+.guidance-type-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  background: #e3f2fd;
+  border: 1px solid #90caf9;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #1565c0;
+  margin-bottom: 0.75rem;
+}
+
+.guidance-description {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: #3c4043;
+}
+
+.guidance-impact {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  padding: 1rem;
+  background: #f1f3f4;
+  border-radius: 4px;
+  border-left: 3px solid #1a73e8;
+  color: #3c4043;
+}
+
+.guidance-impact strong {
+  color: #1a73e8;
+  font-weight: 500;
+}
+
+.guidance-source {
+  margin-top: 0.75rem;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1a73e8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  background: #e8f0fe;
+  border: 1px solid #d2e3fc;
+  transition: all 0.2s;
+}
+
+.source-link:hover {
+  background: #d2e3fc;
+  border-color: #aecbfa;
+  text-decoration: underline;
+}
