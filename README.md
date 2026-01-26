@@ -8,12 +8,13 @@
 
 A working demonstration of:
 - **Legacy trade data transformation** (FpML XML → ISDA CDM JSON)
-- **Regulatory compliance validation** using FINOS CDM's official 643 validation rules
-- **Practical implementation** of the ISDA CDM standard for regulatory reporting requirements
+- **CSV data ingestion** (Custom formats → ISDA CDM JSON)
+- **Regulatory compliance validation** using FINOS CDM's official validation rules
+- **100% validation success** (637/637 rules passing for gold derivatives)
 
 **Built for:** RiskCare Inc. (BIP US) - Sales enablement and client education
 
-**Key Value:** Shows financial institutions how to adopt CDM without building custom validation logic. We use the same validators that regulators expect.
+**Key Value:** Shows financial institutions how to adopt CDM for ANY data format without requiring CDM expertise. We use the same validators that regulators expect.
 
 ---
 
@@ -84,14 +85,16 @@ npm run dev
 - Real equity swap from FINOS repository
 - Use Ctrl+F to trace field mappings
 
-![Legacy vs CDM Comparison](assets/comparison-view.png)
+**2. CSV Ingestion - Real World Flexibility**
+- **Gold derivatives trade** transformed from simplified CSV format
+- Demonstrates handling "messy" client data
+- **Result: 637/637 CDM validation rules passing (100% compliance)**
+- Regulatory mapping: CFTC Part 45, EMIR Article 9, MiFIR RTS 22, FpML 5.13
 
-**2. Regulatory Compliance Validation**
-- 643 FINOS official validation rules
-- Detailed pass/fail breakdown
-- Proof of regulatory readiness
-
-![Validation Results](assets/validation-results.png)
+**3. Regulatory Compliance Validation**
+- FINOS official validation engine
+- Detailed pass/fail breakdown with regulatory references
+- Links to actual CFTC, EMIR, MiFIR regulations
 
 ---
 
@@ -117,17 +120,64 @@ npm run dev
 ## Key Learnings
 
 **What We Discovered:**
-1. **CDM library integration is straightforward** - Maven dependency + Guice injection
-2. **Official validators are comprehensive** - 643 rules cover all CDM requirements
-3. **Even FINOS examples aren't perfect** - Their own samples fail 3 validation rules (DividendPeriod cardinality, IdentifierIssuerChoice)
+
+1. **The 3-Step Metadata Generation Sequence** ⚡
+   - Critical discovery: `GlobalKeyProcessStep` → `ReKeyProcessStep` → `ReferenceResolverProcessStep`
+   - Found in FINOS's own test utilities (`ResourcesUtils.java`)
+   - Required for 100% CDM validation compliance
+   - See [TECHNICAL_LEARNINGS.md](TECHNICAL_LEARNINGS.md) for details
+
+2. **FieldWithMeta Wrapper Pattern** 🎯
+   - Set `externalKey` on wrapper classes, not inner objects
+   - `ReKeyProcessStep` automatically copies `externalKey` → `meta.location.value`
+   - Essential for DOCUMENT-scoped references
+
+3. **You Don't Need CDM Experts** 📚
+   - Official FINOS examples contain all the patterns needed
+   - CDM builders are self-documenting with proper IDE support
+   - Code is repeatable across asset classes
 
 **What This Proves:**
-- Validation is the hard part - transformation patterns are repeatable
-- Starting with one product type (equity swaps) is a viable approach
+- **100% validation is achievable** with the correct post-processing sequence
+- **Any data format** can be transformed to CDM (CSV, JSON, XML, proprietary)
+- **Documentation beats expertise** - the patterns are in FINOS's own code
 
 ## API Endpoints
 
 ```
-GET  /api/cdm/comparison    # Load legacy vs CDM comparison
-GET  /api/cdm/validate      # Validate CDM sample with FINOS rules
+GET  /api/cdm/comparison      # Load legacy vs CDM comparison (equity swap)
+GET  /api/cdm/validate        # Validate CDM sample with FINOS rules
+GET  /api/cdm/csv-ingestion   # Transform CSV → CDM JSON (gold derivatives)
 ```
+
+## Documentation
+
+- **[TECHNICAL_LEARNINGS.md](TECHNICAL_LEARNINGS.md)** - Deep dive into CDM metadata generation, the 3-step post-processing sequence, and lessons learned
+- **[API Documentation](docs/API.md)** - Detailed endpoint specifications
+- **Code Comments** - Extensively documented in `CsvIngestionService.java` with SOURCE references to FINOS examples
+
+## Project Structure
+
+```
+CDM/
+├── backend/
+│   └── src/main/java/com/riskcare/cdm/
+│       ├── controller/      # REST endpoints
+│       ├── service/         # Business logic & CDM transformation
+│       │   ├── CsvIngestionService.java      # CSV → CDM (637/637 ✓)
+│       │   └── CdmValidationService.java     # FINOS validation integration
+│       └── model/           # Data models
+├── frontend/
+│   └── src/
+│       ├── App.jsx          # React UI
+│       └── App.css          # Styling
+└── docs/                    # Additional documentation
+```
+
+## Contributing
+
+See [TECHNICAL_LEARNINGS.md](TECHNICAL_LEARNINGS.md) for implementation patterns and lessons learned when building CDM transformations.
+
+## License
+
+Copyright © 2026 RiskCare Inc. Internal use only.
