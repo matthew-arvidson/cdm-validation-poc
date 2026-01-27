@@ -48,7 +48,7 @@ public class CdmSampleController {
                 "description", "Gold Metal Lease Interest Rate Swap (100 oz, 1 year, Quarterly)"
             ));
             response.put("cdm", Map.of(
-                "format", "ISDA CDM JSON - Commodity Derivatives",
+                "format", "ISDA CDM JSON",
                 "data", cdmContent,
                 "size", cdmContent.length(),
                 "description", "Standardized CDM format for regulatory reporting"
@@ -124,6 +124,48 @@ public class CdmSampleController {
             response.put("success", false);
             response.put("error", "CSV ingestion failed: " + e.getMessage());
             response.put("errorType", e.getClass().getSimpleName());
+        }
+        
+        return response;
+    }
+    
+    /**
+     * Validates a Cross-Currency Interest Rate Swap (USD/JPY Fixed-Float).
+     * 
+     * This endpoint demonstrates CDM validation on a different product type:
+     * - Cross-currency (FX risk, principal exchange)
+     * - Fixed vs Floating structure
+     * - Uses FINOS canonical example (ird-ex06-xccy-swap)
+     * 
+     * Shows the validation engine is product-agnostic.
+     */
+    @GetMapping("/xccy-swap-validation")
+    public Map<String, Object> validateXccySwap() {
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            // Load the FINOS XCCY swap JSON
+            ClassPathResource jsonResource = new ClassPathResource("samples/xccy-swap-sample.json");
+            String cdmJson = new String(jsonResource.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            
+            // Validate it
+            Map<String, Object> validationResult = validationService.validateTradeState(cdmJson);
+            
+            response.put("success", true);
+            response.put("cdmOutput", Map.of(
+                "format", "ISDA CDM JSON - Cross-Currency Swap",
+                "data", cdmJson,
+                "description", "USD/JPY Fixed-Float Cross-Currency Swap with principal exchange (FINOS example ird-ex06)"
+            ));
+            response.put("validation", validationResult);
+            response.put("message", "XCCY swap validated successfully");
+            
+            // Add business analysis
+            response.put("analysis", buildXccyComplianceAnalysis(validationResult));
+            
+        } catch (Exception e) {
+            response.put("success", false);
+            response.put("error", "Validation failed: " + e.getMessage());
         }
         
         return response;
@@ -225,6 +267,75 @@ public class CdmSampleController {
         } else {
             analysis.put("summary", 
                 "All " + totalRules + " ISDA CDM validation rules passed. Trade structure is fully compliant."
+            );
+        }
+        
+        return analysis;
+    }
+    
+    /**
+     * Builds business analysis for Cross-Currency Swap validation.
+     * Similar structure to buildComplianceAnalysis but tailored for XCCY products.
+     */
+    private Map<String, Object> buildXccyComplianceAnalysis(Map<String, Object> validationResult) {
+        Map<String, Object> analysis = new HashMap<>();
+        
+        @SuppressWarnings("unchecked")
+        Map<String, Object> stats = (Map<String, Object>) validationResult.get("stats");
+        int totalRules = (int) stats.getOrDefault("totalValidations", 0);
+        int passed = (int) stats.getOrDefault("successes", 0);
+        int failed = (int) stats.getOrDefault("failures", 0);
+        
+        double passRate = totalRules > 0 ? (passed * 100.0 / totalRules) : 0;
+        
+        // Simple stats
+        analysis.put("passed", passed);
+        analysis.put("failed", failed);
+        analysis.put("total", totalRules);
+        analysis.put("passRate", String.format("%.1f%%", passRate));
+        
+        // What was validated - XCCY specific areas
+        List<Map<String, String>> validatedAreas = new ArrayList<>();
+        validatedAreas.add(Map.of(
+            "area", "Product Type",
+            "cdmField", "product.taxonomy = InterestRate:CrossCurrency:FixedFloat",
+            "cdmSource", "https://github.com/finos/common-domain-model/blob/master/rosetta-source/src/main/rosetta/product-qualification-interest-rate-func.rosetta",
+            "regulatorySpec", "CFTC Part 45 §45.3 - Asset Class (Interest Rate Derivatives)",
+            "regulatorySource", "https://www.cftc.gov/media/8261/Part43_45TechnicalSpecification03012023CLEAN/download"
+        ));
+        validatedAreas.add(Map.of(
+            "area", "FX & Principal Exchange",
+            "cdmField", "principalPayment.initialPayment, finalPayment with FX conversion",
+            "cdmSource", "https://github.com/finos/common-domain-model/blob/master/rosetta-source/src/main/rosetta/product-common-type.rosetta",
+            "regulatorySpec", "EMIR RTS 2 - Notional in multiple currencies",
+            "regulatorySource", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0648"
+        ));
+        validatedAreas.add(Map.of(
+            "area", "Multi-Currency Legs",
+            "cdmField", "payout[0] USD floating, payout[1] JPY fixed",
+            "cdmSource", "https://github.com/finos/common-domain-model/blob/master/rosetta-source/src/main/rosetta/product-common-type.rosetta",
+            "regulatorySpec", "MiFIR RTS 22 - Notional amount per leg",
+            "regulatorySource", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R0590"
+        ));
+        validatedAreas.add(Map.of(
+            "area", "Cross-Border Reporting",
+            "cdmField", "Counterparty jurisdiction inferred from currency jurisdiction",
+            "cdmSource", "https://github.com/finos/common-domain-model/blob/master/rosetta-source/src/main/rosetta/base-staticdata-party-type.rosetta",
+            "regulatorySpec", "Dodd-Frank Title VII - Cross-border swap reporting",
+            "regulatorySource", "https://www.cftc.gov/LawRegulation/DoddFrankAct/SBSWG/index.htm"
+        ));
+        analysis.put("validatedAreas", validatedAreas);
+        
+        // Summary
+        if (failed > 0) {
+            analysis.put("summary", 
+                passed + " of " + totalRules + " CDM rules passed. " + failed + " failures detected. " +
+                "Review detailed errors below."
+            );
+        } else {
+            analysis.put("summary", 
+                "All " + totalRules + " ISDA CDM validation rules passed. Cross-currency swap structure is fully compliant. " +
+                "This FINOS canonical example (ird-ex06) demonstrates that the validation engine handles complex multi-currency products."
             );
         }
         
